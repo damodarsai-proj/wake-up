@@ -5,7 +5,7 @@ import { useAuth } from '../../lib/auth'
 export default function Login() {
   const { signIn } = useAuth()
   const navigate = useNavigate()
-  const [email, setEmail] = useState('')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
@@ -14,16 +14,16 @@ export default function Login() {
     e.preventDefault()
     setError('')
     setLoading(true)
-    const { error: err } = await signIn(email, password)
+    const fakeEmail = `${username.toLowerCase()}@wakeup.app`
+    const { error: err } = await signIn(fakeEmail, password)
     setLoading(false)
-    if (err) return setError(err.message)
+    if (err) return setError('Invalid username or password')
     navigate('/')
   }
 
   return (
     <div className="min-h-screen bg-dark-900 flex items-center justify-center px-4">
       <div className="w-full max-w-md">
-        {/* Logo */}
         <div className="text-center mb-10">
           <h1 className="text-5xl font-black tracking-tight">
             <span className="text-gold-400">WAKE</span>
@@ -43,14 +43,14 @@ export default function Login() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-1.5">Email</label>
+              <label className="block text-sm font-medium text-gray-300 mb-1.5">Username</label>
               <input
-                type="email"
-                value={email}
-                onChange={e => setEmail(e.target.value)}
+                type="text"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
                 required
                 className="w-full bg-dark-700 border border-dark-500 rounded-lg px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-gold-500 transition-colors"
-                placeholder="you@example.com"
+                placeholder="your_username"
               />
             </div>
             <div>
