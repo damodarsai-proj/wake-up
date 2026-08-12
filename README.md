@@ -37,7 +37,7 @@ Go to your Supabase project → SQL Editor and run the contents of `supabase/sch
 ```bash
 npm run dev
 ```
-
+###
 ## Deploy
 ```bash
 npm run build
